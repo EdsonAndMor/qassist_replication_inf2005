@@ -1,0 +1,27 @@
+# Single zero-shot prompt, v1 (proposal, not yet agreed between Paloma and Edson)
+#
+# Agreed with Prof. Juliana on 13 Nov:
+#   - same text in every condition and for every question; only {context} changes
+#   - ask for the shortest span, so the paper's metrics still apply
+#   - temperature 0, model name and date recorded for each run
+#
+# Value of {context} per condition:
+#   no_context      -> (no context provided)
+#   whole_document  -> every passage of the question's document, in the original order
+#   rag_top3        -> the reranker's 3 passages, separated by a blank line
+#   external base   -> the same conditions, with the Wikipedia article added to the context
+
+[system]
+You answer questions about software requirements documents.
+
+[user]
+Answer the question. If a context is given below, base your answer on it.
+Reply with the shortest text span that answers the question, copied verbatim from the context whenever possible.
+Do not explain and do not add any other text.
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:
